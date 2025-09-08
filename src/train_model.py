@@ -1,1 +1,23 @@
-import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.metrics import mean_squared_error\nimport joblib\n\n# Load the dataset\ndataset = pd.read_csv('your_dataset.csv')  # Update with your dataset's path\n\n# Prepare features and target variable\nX = dataset.drop('target_column', axis=1)  # Update with your target column name\ny = dataset['target_column']  # Update with your target column name\n\n# Split the dataset\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n# Train Linear Regression model\nlin_reg = LinearRegression()\nlin_reg.fit(X_train, y_train)\ny_pred_lin = lin_reg.predict(X_test)\nmse_lin = mean_squared_error(y_test, y_pred_lin)\n\n# Train Random Forest model\nrf_reg = RandomForestRegressor()\nrf_reg.fit(X_train, y_train)\ny_pred_rf = rf_reg.predict(X_test)\nmse_rf = mean_squared_error(y_test, y_pred_rf)\n\n# Save the best model\nbest_model = lin_reg if mse_lin < mse_rf else rf_reg\njoblib.dump(best_model, 'model.joblib')\n\nprint('Best model saved as model.joblib')\n
+import joblib
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from data_preprocessing import load_and_preprocess_data
+
+if __name__ == "__main__":
+    X_train, X_test, y_train, y_test = load_and_preprocess_data('data/housing.csv')
+
+    # Linear Regression
+    lr = LinearRegression()
+    lr.fit(X_train, y_train)
+    lr_score = lr.score(X_test, y_test)
+    print(f"Linear Regression test R^2: {lr_score:.3f}")
+
+    joblib.dump(lr, 'src/model_lr.joblib')
+
+    # Random Forest
+    rf = RandomForestRegressor(random_state=42)
+    rf.fit(X_train, y_train)
+    rf_score = rf.score(X_test, y_test)
+    print(f"Random Forest test R^2: {rf_score:.3f}")
+
+    joblib.dump(rf, 'src/model_rf.joblib')
