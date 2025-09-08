@@ -1,29 +1,36 @@
-# House Price Prediction ML Pipeline
+# House Price Prediction: End-to-End ML Project
 
-## Project Overview
-This project aims to build an end-to-end machine learning pipeline for predicting house prices. The pipeline covers all essential steps, from data loading to deployment, allowing users to understand and replicate the process effectively.
+## Project Structure
+- `data/housing.csv`: Sample dataset
+- `src/data_preprocessing.py`: Data cleaning and scaling
+- `src/train_model.py`: Model training and evaluation
+- `src/predict.py`: Predict house prices from new data
+- `src/app.py`: Flask REST API for production deployment
 
-## Instructions
+## How To Run
 
-### Step 1: Data Loading
-- Load the dataset using Pandas or any other preferred library. Ensure that the dataset is in a suitable format (CSV, Excel, etc.).
+1. **Install dependencies**
+   ```
+   pip install -r requirements.txt
+   ```
 
-### Step 2: Data Preprocessing
-- Clean the data by handling missing values, outliers, and categorical variables.
-- Normalize or standardize numerical features as needed.
+2. **Preprocess & Train**
+   ```
+   python src/data_preprocessing.py
+   python src/train_model.py
+   ```
 
-### Step 3: Modeling
-- Choose appropriate machine learning models (e.g., Linear Regression, Random Forest, etc.).
-- Split the data into training and testing sets.
-- Train the model using the training data.
+3. **Test Prediction**
+   ```
+   python src/predict.py
+   ```
 
-### Step 4: Evaluation
-- Evaluate the model's performance using metrics such as RMSE, MAE, or R-squared.
-- Perform cross-validation to ensure the model's robustness.
+4. **Run API**
+   ```
+   python src/app.py
+   ```
 
-### Step 5: API Deployment
-- Use Flask or FastAPI to create a REST API for the model.
-- Provide endpoints for predictions and possibly for model training.
-
-## Conclusion
-This pipeline serves as a comprehensive guide for developing a machine learning model for house price prediction, covering all critical aspects from data handling to deployment.
+5. **Sample API Request**
+   ```
+   curl -X POST http://localhost:5000/predict -H "Content-Type: application/json" -d '{"CRIM":0.1,"ZN":0.0,"INDUS":8.0,"CHAS":0,"NOX":0.5,"RM":6.0,"AGE":65.0,"DIS":4.0,"RAD":4,"TAX":300,"PTRATIO":16.0,"B":390.0,"LSTAT":5.0}'
+   ```
